@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Oral Cancer Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Oral Cancer Prediction Result</h1>
+        <p><strong>Prediction:</strong> {{ label }}</p>
+        <p><strong>Confidence:</strong> {{ confidence }}%</p>
+        <img src="{{ image_path }}" alt="Uploaded Image" style="max-width: 300px;">
+        <br><br>
+        <a href="{{ url_for('cancer_detection') }}">Upload Another Image</a>
+    </div>
+</body>
+</html>

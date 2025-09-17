@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Oral Environment Sensor Dashboard</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+        <!-- Sensor Readings -->
+        <div style="flex: 1; min-width: 250px;">
+            <h3>Live Sensor Readings</h3>
+            <p><strong>Temperature:</strong> {{ temperature }} °C</p>
+            <p><strong>pH Level:</strong> {{ ph }}</p>
+        </div>
+
+        <!-- Dashboard Tips -->
+        <div style="flex: 2; min-width: 300px;">
+            <h3>pH Information</h3>
+            <ul>
+                {% for tip in ph_tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Temperature Information</h3>
+            <ul>
+                {% for tip in temp_tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <br>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+</section>
+{% endblock %}

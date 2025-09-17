@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero">
+    <h1>Early Detection Saves Lives👩‍⚕️</h1>
+    <div class="hero-buttons">
+        <a href="{{ url_for('cancer_detection') }}" class="btn">Start Detection</a>
+        <a href="{{ url_for('medical_assistant') }}" class="btn btn-secondary">Learn More</a>
+    </div>
+</header>
+{% endblock %}

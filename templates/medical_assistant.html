@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Ask for Oral Hygiene Advice</h2>
+    <div class="chat-box" id="chat-box"></div>
+    <input type="text" id="user-input" placeholder="Describe your habits..." />
+    <button onclick="sendMessage()">Send</button>
+</section>
+<script>
+function sendMessage() {
+    const input = document.getElementById('user-input').value;
+    if (!input) return;
+
+    const chatBox = document.getElementById('chat-box');
+    chatBox.innerHTML += `<div><strong>You:</strong> ${input}</div>`;
+
+    fetch('/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `message=${encodeURIComponent(input)}`
+    })
+    .then(res => res.json())
+    .then(data => {
+        data.responses.forEach(resp => {
+            chatBox.innerHTML += `<div><strong>Bot:</strong> ${resp}</div>`;
+        });
+        chatBox.scrollTop = chatBox.scrollHeight;
+        document.getElementById('user-input').value = '';
+    });
+}
+</script>
+{% endblock %}
